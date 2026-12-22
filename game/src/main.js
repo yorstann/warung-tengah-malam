@@ -12,7 +12,8 @@
   if (shot && shot !== 'menu') {
     state = E.stagedRun(parseInt(shot, 10));
     ui.modal = null;
-    ui.message = '';
+    ui.message = shot === '1' ? 'Hint 1/3 (−75): ada yang disembunyikan di lantai.' : '';
+    ui.toastBottom = shot === '1';
   } else {
     state = E.newRun();
     if (shot === 'menu') ui.modal = 'menu';
@@ -81,10 +82,10 @@
   }
 
   function hudClick(x, y) {
-    if (inBox(x, y, 1104, 9, 76, 40)) {
+    if (inBox(x, y, 1096, 9, 88, 40)) {
       ui.modal = ui.modal === 'journal' ? null : 'journal'; draw(); return true;
     }
-    if (inBox(x, y, 1190, 9, 76, 40)) { doAct('hint'); return true; }
+    if (inBox(x, y, 1192, 9, 80, 40)) { doAct('hint'); return true; }
     var tabs = ['ke-warung', 'ke-dapur', 'ke-gudang'];
     for (var i = 0; i < 3; i++) {
       if (inBox(x, y, 944 + i * 110, 592, 102, 38)) { ui.modal = null; doAct(tabs[i]); return true; }
@@ -96,7 +97,7 @@
     if (ui.modal === 'menu') {
       if (inBox(x, y, 520, 452, 240, 68)) {
         ui.modal = null; state.started = true;
-        ui.message = 'Terkunci! Periksa keset yang miring di depan meja.';
+        ui.message = 'Terkunci! Periksa keset yang miring di depan rolling door.';
         snd(true); draw();
       }
       return true;
@@ -153,7 +154,7 @@
 
   function roomClick(x, y) {
     if (state.room === 'warung') {
-      if (inBox(x, y, 356, 592, 196, 42)) return doAct('keset');
+      if (inBox(x, y, 564, 548, 196, 42)) return doAct('keset');
       if (inBox(x, y, 60, 540, 280, 96)) return doAct('laci');
       if (inBox(x, y, 1136, 70, 104, 110)) return doAct('kipas');
       if (inBox(x, y, 824, 196, 168, 344)) {

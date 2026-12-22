@@ -229,8 +229,17 @@ var WarungRender = (function () {
     box(ctx, 376, 538, 18, 84, C.woodDark); box(ctx, 508, 538, 18, 84, C.woodDark);
     circle(ctx, 420, 496, 17, C.cream, '#b89b62', 3);
     txt(ctx, 'kopi', 420, 496, 12, '#6e4a26', 'center');
+    if (E.has(st, 'struk')) {
+      ctx.save(); ctx.translate(420, 486); ctx.rotate(-0.03);
+      rbox(ctx, -124, -55, 248, 110, 8, C.paper, '#b89b62', 4);
+      txt(ctx, 'STRUK TERAKHIR (dari laci)', 0, -36, 17, '#6e4a26', 'center');
+      txt(ctx, 'Kopi → Gorengan', 0, -8, 24, C.ink, 'center');
+      txt(ctx, 'Indomie → Teh', 0, 18, 24, C.ink, 'center');
+      txt(ctx, '= 7 → 2 → 9 → 3', 0, 42, 25, '#8c3b34', 'center', 'bold', 'monospace');
+      ctx.restore();
+    }
     ctx.save();
-    ctx.translate(582, 568); ctx.rotate(E.solved(st, 'keset') ? 0 : -0.07);
+    ctx.translate(660, 568); ctx.rotate(E.solved(st, 'keset') ? 0 : -0.07);
     rbox(ctx, -96, -17, 192, 34, 8, '#8c3b34', '#5c211c', 3);
     txt(ctx, E.solved(st, 'keset') ? 'keset (kosong)' : 'KESET MIRING', 0, 1, 17, C.cream, 'center');
     ctx.restore();
@@ -284,6 +293,7 @@ var WarungRender = (function () {
     rbox(ctx, 852, 456, 170, 52, 10, E.solved(st, 'brankas') ? '#1d5c34' : C.amber2, '#10222a', 3);
     txt(ctx, E.solved(st, 'brankas') ? 'TERBUKA ✓' : 'BUKA', 937, 483, 25, '#10222a', 'center');
     if (E.solved(st, 'brankas')) txt(ctx, 'kartu + kunci gembok diambil', 937, 524, 18, C.green, 'center');
+    else txt(ctx, 'belum lengkap — cek oven', 937, 524, 18, C.amber, 'center');
     // shelf + pans, fridge
     box(ctx, 52, 486, 262, 16, C.wood2);
     [92, 160, 232].forEach(function (x) { circle(ctx, x, 458, 27, C.steel2, '#47636f', 4); });
@@ -406,10 +416,10 @@ var WarungRender = (function () {
       (st.wrongCodes ? ' −' + st.wrongCodes + '×25' : '') + (st.escaped ? ' rincian →' : ''),
       990, 46, 13, C.steel, 'center', 'normal', 'monospace');
     // buttons
-    rbox(ctx, 1104, 9, 76, 40, 9, ui.modal === 'journal' ? '#1d5c34' : '#2c4752', C.teal, 2);
-    txt(ctx, 'JURNAL', 1142, 30, 16, C.cream, 'center');
-    rbox(ctx, 1190, 9, 76, 40, 9, '#5c4632', C.amber, 2);
-    txt(ctx, 'HINT−75', 1228, 30, 16, C.cream, 'center');
+    rbox(ctx, 1096, 9, 88, 40, 9, ui.modal === 'journal' ? '#1d5c34' : '#2c4752', C.teal, 2);
+    txt(ctx, 'JURNAL ' + st.journal.length, 1140, 30, 16, C.cream, 'center');
+    rbox(ctx, 1192, 9, 80, 40, 9, '#5c4632', C.amber, 2);
+    txt(ctx, 'HINT−75', 1232, 30, 16, C.cream, 'center');
   }
 
   function drawInventory(ctx, st, ui) {
@@ -459,10 +469,12 @@ var WarungRender = (function () {
       txt(ctx, t[2] ? t[0] : t[0] + ' 🔒', x + 51, 612, 15, t[2] ? C.cream : C.steel, 'center');
     });
     if (ui.message) {
-      ctx.font = 'bold 21px Verdana, sans-serif';
+      ctx.font = 'bold 20px Verdana, sans-serif';
       var mw = Math.min(980, ctx.measureText(ui.message).width + 44);
-      rbox(ctx, (W - mw) / 2, 66, mw, 44, 12, 'rgba(10,28,34,0.94)', C.gold, 3);
-      txt(ctx, ui.message, W / 2, 89, 21, C.cream, 'center');
+      var mx = ui.toastBottom ? W - mw - 18 : (W - mw) / 2;
+      var my = ui.toastBottom ? 540 : 66;
+      rbox(ctx, mx, my, mw, 44, 12, 'rgba(10,28,34,0.94)', C.gold, 3);
+      txt(ctx, ui.message, mx + mw / 2, my + 23, 20, C.cream, 'center');
     }
   }
 
