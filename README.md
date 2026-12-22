@@ -1,8 +1,8 @@
 # Warung Tengah Malam
 
-[![Make.fun](https://make.fun/badge/best-escape-room-game-20261221-1600.svg)](https://make.fun/bounty/best-escape-room-game-20261221-1600)
-[![Rank](https://make.fun/badge/best-escape-room-game-20261221-1600/yorstann/warung-tengah-malam/rank.svg)](https://make.fun/bounty/best-escape-room-game-20261221-1600)
-[![Reward](https://make.fun/badge/best-escape-room-game-20261221-1600/yorstann/warung-tengah-malam/reward.svg)](https://make.fun/bounty/best-escape-room-game-20261221-1600)
+[![make.fun · best-escape-room-game-20261221-1600](https://make.fun/badge/best-escape-room-game-20261221-1600.svg)](https://make.fun/bounty/best-escape-room-game-20261221-1600?utm_source=github&utm_medium=readme&utm_campaign=best-escape-room-game-20261221-1600)
+[![rank](https://make.fun/badge/best-escape-room-game-20261221-1600/yorstann/warung-tengah-malam/rank.svg)](https://make.fun/bounty/best-escape-room-game-20261221-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-escape-room-game-20261221-1600)
+[![reward](https://make.fun/badge/best-escape-room-game-20261221-1600/yorstann/warung-tengah-malam/reward.svg)](https://make.fun/bounty/best-escape-room-game-20261221-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-escape-room-game-20261221-1600)
 
 An Indonesian coffee stall locked from the inside at midnight, its owner
 gone, dawn 45 minutes away — **3 connected rooms (Warung → Dapur →
