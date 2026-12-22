@@ -36,7 +36,7 @@ Score formula, printed in the dossier and on the result screen:
 Every number in the screenshots comes from one genuine staged run
 (seed 2212) played through the same engine actions a player clicks:
 shot 1 warung cover — puzzle 3/9, timer 38:42, inventory 4, score
-3×50 − 1×75 = **75**; shot 2 dapur safe dial mid-entry 11-47-10 —
+3×50 − 1×75 = **75**; shot 2 dapur safe dial set 11-47-22 ready to open —
 puzzle 5/9, timer 29:15, inventory 4, score **175**; shot 3 gudang
 engkol hero — puzzle 7/9, timer 21:03, inventory 6, score **275**;
 shot 4 escape at dawn — puzzle 9/9, timer 14:36 left, score

@@ -305,10 +305,10 @@ var WarungEngine = (function () {
     act(st, 'kipas');
     setElapsed(st, 6 * 60 + 18);           // sisa 38:42
     if (shot === 1) return st;
-    // Shot 2 (dapur): +2 puzzles, dials mid-entry 11-47-10, 15:45 elapsed.
+    // Shot 2 (dapur): +2 puzzles, dials set 11-47-22 ready to open, 15:45 elapsed.
     act(st, 'pintu-dapur');
     act(st, 'kompor', 'biru'); act(st, 'kompor', 'kuning'); act(st, 'kompor', 'merah');
-    act(st, 'dial', [0, 11]); act(st, 'dial', [1, 47]); act(st, 'dial', [2, 10]);
+    act(st, 'dial', [0, 11]); act(st, 'dial', [1, 47]); act(st, 'dial', [2, 22]);
     setElapsed(st, 15 * 60 + 45);          // sisa 29:15
     if (shot === 2) return st;
     // Shot 3 (gudang): +2 puzzles, 23:57 elapsed.

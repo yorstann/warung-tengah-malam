@@ -314,6 +314,7 @@ var WarungRender = (function () {
     rbox(ctx, 852, 456, 170, 52, 10, E.solved(st, 'brankas') ? '#1d5c34' : C.amber2, '#10222a', 3);
     txt(ctx, E.solved(st, 'brankas') ? 'TERBUKA ✓' : 'BUKA', 937, 483, 25, '#10222a', 'center');
     if (E.solved(st, 'brankas')) txt(ctx, 'kartu + kunci gembok diambil', 937, 524, 18, C.green, 'center');
+    else if (st.dials.join('-') === '11-47-22') txt(ctx, 'kombinasi pas — tekan BUKA', 937, 524, 18, C.green, 'center');
     else txt(ctx, 'belum lengkap — cek oven', 937, 524, 18, C.amber, 'center');
     // shelf + pans, fridge
     box(ctx, 52, 486, 262, 16, C.wood2);
