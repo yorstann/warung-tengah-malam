@@ -260,12 +260,12 @@ var WarungRender = (function () {
     txt(ctx, 'DAPUR', 640, 120, 68, C.amber, 'center');
     txt(ctx, 'bau kopi, gas, dan rahasia pemilik warung', 640, 160, 21, C.cream, 'center');
     // recipe card
-    rbox(ctx, 52, 196, 262, 252, 10, C.paper, '#b89b62', 5);
+    rbox(ctx, 52, 196, 262, 230, 10, C.paper, '#b89b62', 5);
     txt(ctx, 'KARTU RESEP', 183, 230, 27, '#6e4a26', 'center');
     txt(ctx, 'urutan nyala tungku:', 183, 264, 19, '#6e4a26', 'center');
     var cols = [['BIRU', '#3a86ff'], ['KUNING', '#ffd60a'], ['MERAH', '#e5484d']];
     cols.forEach(function (c, i) {
-      var y = 308 + i * 48;
+      var y = 300 + i * 44;
       circle(ctx, 96, y, 17, c[1], '#54300f', 3);
       txt(ctx, (i + 1) + '. ' + c[0], 126, y, 27, C.ink, 'left');
     });
@@ -319,6 +319,8 @@ var WarungRender = (function () {
     glow(ctx, 640, 120, 320, 'rgba(25,227,210,0.26)');
     txt(ctx, 'GUDANG BELAKANG', 640, 120, 62, C.teal, 'center');
     txt(ctx, 'keypad 7-2-9-3 dari harga menu — clue di depan mata', 640, 162, 22, C.cream, 'center');
+    rbox(ctx, 392, 178, 496, 34, 8, C.paper, '#b89b62', 3);
+    txt(ctx, 'MENU: KOPI 7 · GORENGAN 2 · INDOMIE 9 · TEH 3', 640, 196, 19, C.ink, 'center');
     // keypad door open, left
     doorProp(ctx, 52, 210, 190, 330, 'GUDANG', false, '#5c4632');
     keypadPanel(ctx, st, 82, 300, false);
