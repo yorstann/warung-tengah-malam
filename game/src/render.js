@@ -7,11 +7,11 @@ var WarungRender = (function () {
   var E = (typeof WarungEngine !== 'undefined') ? WarungEngine : null;
   var W = 1280, H = 720;
   var C = {
-    night: '#0d2b33', night2: '#123a44', wall: '#1b4a52', wall2: '#22606b',
-    wood: '#7a4a26', wood2: '#96602f', woodDark: '#54300f',
-    amber: '#ffb347', amber2: '#ff8c2e', cream: '#ffe8c2', paper: '#f7e8c8',
-    red: '#e5484d', green: '#3ecf6f', teal: '#2ec4b6', ink: '#10222a',
-    steel: '#9fb4bc', steel2: '#6e8894', gold: '#ffd166'
+    night: '#100e2e', night2: '#1a1750', wall: '#1b4a52', wall2: '#22606b',
+    wood: '#8a5228', wood2: '#b06a30', woodDark: '#4a2a0e',
+    amber: '#ffc233', amber2: '#ff7a1a', cream: '#fff3d6', paper: '#fdf0d0',
+    red: '#ff4757', green: '#2ee66b', teal: '#19e3d2', ink: '#14102e',
+    steel: '#b8c9d9', steel2: '#7e93a8', gold: '#ffd60a', pink: '#ff4d8d'
   };
 
   function rr(ctx, x, y, w, h, r) {
@@ -35,7 +35,8 @@ var WarungRender = (function () {
     ctx.fillStyle = color;
     ctx.font = (weight || 'bold') + ' ' + size + 'px ' + (font || 'Verdana, sans-serif');
     ctx.textAlign = align || 'left'; ctx.textBaseline = 'middle';
-    ctx.fillText(s, x, y);
+    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 5; ctx.shadowOffsetY = 2;
+    ctx.fillText(s, x, y); ctx.restore();
   }
   function circle(ctx, x, y, r, fill, stroke, lw) {
     ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
@@ -48,9 +49,14 @@ var WarungRender = (function () {
     ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2);
   }
   function lamp(ctx, x, y) {
+    var cone = ctx.createLinearGradient(0, y, 0, 620);
+    cone.addColorStop(0, 'rgba(255,190,80,0.20)'); cone.addColorStop(1, 'rgba(255,190,80,0)');
+    ctx.fillStyle = cone; ctx.beginPath();
+    ctx.moveTo(x - 30, y + 16); ctx.lineTo(x + 30, y + 16);
+    ctx.lineTo(x + 230, 620); ctx.lineTo(x - 230, 620); ctx.closePath(); ctx.fill();
     ctx.strokeStyle = '#0a1c22'; ctx.lineWidth = 4;
     ctx.beginPath(); ctx.moveTo(x, 58); ctx.lineTo(x, y - 18); ctx.stroke();
-    glow(ctx, x, y + 16, 190, 'rgba(255,170,60,0.34)');
+    glow(ctx, x, y + 16, 240, 'rgba(255,170,60,0.42)');
     ctx.beginPath(); ctx.moveTo(x - 42, y + 14); ctx.lineTo(x, y - 24); ctx.lineTo(x + 42, y + 14);
     ctx.closePath(); ctx.fillStyle = '#b3541e'; ctx.fill();
     ctx.strokeStyle = '#7a3410'; ctx.lineWidth = 3; ctx.stroke();
@@ -120,27 +126,28 @@ var WarungRender = (function () {
   }
 
   function menuBoard(ctx, x, y) {
-    rbox(ctx, x, y, 238, 272, 10, '#14282e', C.wood2, 6);
-    txt(ctx, 'MENU', x + 119, y + 34, 34, C.gold, 'center');
+    glow(ctx, x + 119, y + 136, 210, 'rgba(255,77,141,0.20)');
+    rbox(ctx, x, y, 238, 272, 10, '#0d0b26', C.pink, 6);
+    txt(ctx, 'MENU', x + 119, y + 34, 40, C.pink, 'center');
     ctx.strokeStyle = C.amber2; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.moveTo(x + 24, y + 58); ctx.lineTo(x + 214, y + 58); ctx.stroke();
     var rows = [['KOPI', '7'], ['TEH', '3'], ['INDOMIE', '9'], ['GORENGAN', '2']];
     rows.forEach(function (r, i) {
       var ry = y + 96 + i * 46;
-      txt(ctx, r[0], x + 24, ry, 25, C.cream, 'left');
-      txt(ctx, r[1], x + 206, ry, 34, C.amber, 'right', 'bold', 'monospace');
+      txt(ctx, r[0], x + 24, ry, r[0].length > 6 ? 23 : 27, C.cream, 'left');
+      txt(ctx, r[1], x + 208, ry, 46, C.gold, 'right', 'bold', 'monospace');
     });
   }
 
   function rollingDoor(ctx, st, x, y, w, h) {
-    rbox(ctx, x - 14, y - 14, w + 28, h + 14, 8, '#39525c', '#16282e', 4);
+    rbox(ctx, x - 14, y - 14, w + 28, h + 14, 8, '#2a2660', '#0d0b26', 5);
     for (var i = 0; i < 9; i++) {
       var sy = y + i * (h / 9);
-      box(ctx, x, sy, w, h / 9 - 4, i % 2 ? '#7d99a6' : '#8fb0bf');
+      box(ctx, x, sy, w, h / 9 - 4, i % 2 ? '#5b6fb8' : '#7186cc');
       box(ctx, x, sy, w, 5, 'rgba(255,255,255,0.35)');
     }
-    txt(ctx, 'ROLLING DOOR', x + w / 2, y + 34, 24, 'rgba(16,34,42,0.65)', 'center');
-    if (!st.escaped) padlock(ctx, x + w / 2, y + h / 2 + 30, 1.15, st.gembokTerbuka);
+    txt(ctx, 'ROLLING DOOR', x + w / 2, y + 36, 30, 'rgba(13,11,38,0.75)', 'center');
+    if (!st.escaped) { glow(ctx, x + w / 2, y + h / 2 + 34, 190, 'rgba(255,214,10,0.40)'); padlock(ctx, x + w / 2, y + h / 2 + 34, 1.6, st.gembokTerbuka); }
     if (st.engkolPasang) {
       circle(ctx, x + w + 4, y + h - 70, 30, 'rgba(0,0,0,0)', '#d9e6ec', 9);
       ctx.strokeStyle = '#d9e6ec'; ctx.lineWidth = 9; ctx.lineCap = 'round';
@@ -156,9 +163,9 @@ var WarungRender = (function () {
   function doorProp(ctx, x, y, w, h, label, locked, color) {
     rbox(ctx, x, y, w, h, 8, color, '#10222a', 5);
     rbox(ctx, x + 16, y + 58, w - 32, h - 120, 6, 'rgba(0,0,0,0.18)', 'rgba(255,255,255,0.18)', 2);
-    txt(ctx, label, x + w / 2, y + 30, 25, C.cream, 'center');
+    txt(ctx, label, x + w / 2, y + 32, 31, C.cream, 'center');
     circle(ctx, x + w - 28, y + h / 2, 10, C.gold, '#8a6414', 3);
-    if (locked) padlock(ctx, x + w / 2, y + h / 2 + 16, 0.62, false);
+    if (locked) padlock(ctx, x + w / 2, y + h / 2 + 16, 0.8, false);
   }
 
   function keypadPanel(ctx, st, x, y, big) {
@@ -183,12 +190,13 @@ var WarungRender = (function () {
   }
 
   function drawWarung(ctx, st) {
-    roomShell(ctx, '#1e5561', '#14363f');
+    roomShell(ctx, '#241d63', '#120f38');
     lamp(ctx, 330, 118); lamp(ctx, 950, 118);
     // neon sign
-    glow(ctx, 640, 128, 300, 'rgba(255,140,46,0.30)');
-    txt(ctx, 'WARUNG', 640, 122, 64, C.amber, 'center');
-    txt(ctx, 'T E N G A H   M A L A M', 640, 164, 27, C.cream, 'center');
+    glow(ctx, 640, 124, 360, 'rgba(255,77,141,0.38)');
+    txt(ctx, 'WARUNG', 640, 118, 88, C.pink, 'center');
+    txt(ctx, 'T E N G A H   M A L A M', 640, 170, 31, C.teal, 'center');
+    rbox(ctx, 470, 186, 340, 7, 3, C.amber2);
     menuBoard(ctx, 44, 196);
     // clock + calendar above menu
     circle(ctx, 104, 128, 40, C.paper, C.woodDark, 6);
@@ -202,11 +210,11 @@ var WarungRender = (function () {
     // rolling door centre
     rollingDoor(ctx, st, 392, 196, 380, 344);
     // gudang door with keypad
-    doorProp(ctx, 824, 196, 168, 344, 'GUDANG', false, '#5c4632');
+    doorProp(ctx, 824, 196, 168, 344, 'GUDANG', false, '#6d3b8a');
     keypadPanel(ctx, st, 848, 286, false);
     if (E.solved(st, 'gudang')) txt(ctx, 'TERBUKA', 908, 520, 19, C.green, 'center');
     // dapur door
-    doorProp(ctx, 1024, 196, 196, 344, 'DAPUR', !E.solved(st, 'dapur'), '#6e4a26');
+    doorProp(ctx, 1024, 196, 196, 344, 'DAPUR', !E.solved(st, 'dapur'), '#b3541e');
     // fan panel top right
     circle(ctx, 1188, 122, 44, '#203a42', C.steel2, 5);
     ctx.strokeStyle = C.steel; ctx.lineWidth = 7; ctx.lineCap = 'round';
@@ -246,9 +254,10 @@ var WarungRender = (function () {
   }
 
   function drawDapur(ctx, st) {
-    roomShell(ctx, '#2a4a42', '#18322c');
+    roomShell(ctx, '#173d33', '#0d2620');
     lamp(ctx, 420, 118); lamp(ctx, 920, 118);
-    txt(ctx, 'DAPUR', 640, 122, 52, C.amber, 'center');
+    glow(ctx, 640, 120, 300, 'rgba(255,122,26,0.32)');
+    txt(ctx, 'DAPUR', 640, 120, 68, C.amber, 'center');
     txt(ctx, 'bau kopi, gas, dan rahasia pemilik warung', 640, 160, 21, C.cream, 'center');
     // recipe card
     rbox(ctx, 52, 196, 262, 252, 10, C.paper, '#b89b62', 5);
@@ -281,12 +290,12 @@ var WarungRender = (function () {
       542, 566, 18, C.cream, 'center');
     // safe with dials
     rbox(ctx, 772, 210, 330, 330, 16, '#2c4752', '#16282e', 6);
-    txt(ctx, 'BRANKAS', 937, 252, 34, C.cream, 'center');
+    txt(ctx, 'BRANKAS', 937, 252, 40, C.cream, 'center');
     txt(ctx, 'dial tiga angka', 937, 286, 20, C.steel, 'center');
     st.dials.forEach(function (d, i) {
       var x = 852 + i * 86;
       circle(ctx, x, 372, 38, '#16282e', E.solved(st, 'brankas') ? C.green : C.gold, 5);
-      txt(ctx, String(d), x, 374, 36, C.cream, 'center', 'bold', 'monospace');
+      txt(ctx, String(d), x, 374, 44, C.gold, 'center', 'bold', 'monospace');
       txt(ctx, '▲', x, 322, 20, C.amber, 'center');
       txt(ctx, '▼', x, 424, 20, C.amber, 'center');
     });
@@ -305,9 +314,10 @@ var WarungRender = (function () {
   }
 
   function drawGudang(ctx, st) {
-    roomShell(ctx, '#3a3a4e', '#22222f');
+    roomShell(ctx, '#2a2660', '#161238');
     lamp(ctx, 640, 118);
-    txt(ctx, 'GUDANG BELAKANG', 640, 122, 50, C.amber, 'center');
+    glow(ctx, 640, 120, 320, 'rgba(25,227,210,0.26)');
+    txt(ctx, 'GUDANG BELAKANG', 640, 120, 62, C.teal, 'center');
     txt(ctx, 'keypad 7-2-9-3 dari harga menu — clue di depan mata', 640, 162, 22, C.cream, 'center');
     // keypad door open, left
     doorProp(ctx, 52, 210, 190, 330, 'GUDANG', false, '#5c4632');
@@ -321,12 +331,13 @@ var WarungRender = (function () {
       ctx.strokeStyle = 'rgba(0,0,0,0.3)'; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.moveTo(x, y + 42); ctx.lineTo(x + 176, y + 42);
       ctx.moveTo(x, y + 86); ctx.lineTo(x + 176, y + 86); ctx.stroke();
-      txt(ctx, lb, x + 88, y + 66, 30, C.cream, 'center');
+      txt(ctx, lb, x + 88, y + 66, 36, C.cream, 'center');
     });
     box(ctx, 282, 356, 610, 16, C.woodDark);
     box(ctx, 282, 524, 610, 16, C.woodDark);
     // crank on wall, right — the hero prop
-    rbox(ctx, 936, 210, 292, 330, 14, '#2c2c3e', C.amber2, 4);
+    glow(ctx, 1082, 375, 260, 'rgba(255,122,26,0.28)');
+    rbox(ctx, 936, 210, 292, 330, 14, '#1a1750', C.amber2, 6);
     txt(ctx, 'ENGKOL', 1082, 252, 36, C.cream, 'center');
     txt(ctx, 'ROLLING DOOR', 1082, 290, 24, C.amber, 'center');
     if (!E.has(st, 'engkol')) {
@@ -395,8 +406,8 @@ var WarungRender = (function () {
   }
 
   function drawHUD(ctx, st, ui) {
-    box(ctx, 0, 0, W, 58, '#0a1c22');
-    txt(ctx, 'WARUNG TENGAH MALAM', 18, 30, 21, C.amber, 'left');
+    box(ctx, 0, 0, W, 58, '#0d0b26');
+    txt(ctx, 'WARUNG TENGAH MALAM', 18, 30, 22, C.pink, 'left');
     // timer
     var danger = st.timeLeft <= 300 && !st.escaped;
     rbox(ctx, 404, 7, 218, 44, 10, danger ? '#5c211c' : '#14363f', danger ? C.red : C.teal, 2);
@@ -564,7 +575,8 @@ var WarungRender = (function () {
     roomShell(ctx, '#1e5561', '#14363f');
     lamp(ctx, 330, 118); lamp(ctx, 950, 118);
     glow(ctx, 640, 210, 380, 'rgba(255,140,46,0.35)');
-    txt(ctx, 'WARUNG', 640, 196, 96, C.amber, 'center');
+    glow(ctx, 640, 196, 380, 'rgba(255,77,141,0.40)');
+    txt(ctx, 'WARUNG', 640, 196, 116, C.pink, 'center');
     txt(ctx, 'T E N G A H   M A L A M', 640, 262, 40, C.cream, 'center');
     txt(ctx, 'Kamu terkunci di warung kopi tengah malam. Pemiliknya hilang.', 640, 330, 25, C.cream, 'center');
     txt(ctx, '3 ruangan · 9 puzzle saling mengunci · keypad · dial · inventory', 640, 370, 23, C.gold, 'center');
@@ -585,6 +597,9 @@ var WarungRender = (function () {
     else if (st.room === 'gudang') drawGudang(ctx, st);
     else if (st.room === 'escape') drawEscape(ctx, st);
     else drawWarung(ctx, st);
+    var vg = ctx.createRadialGradient(640, 340, 380, 640, 340, 820);
+    vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(5,4,24,0.55)');
+    ctx.fillStyle = vg; ctx.fillRect(0, 58, W, 578);
     drawObjective(ctx, st, ui);
     if (ui.modal === 'keypad') drawKeypadModal(ctx, st, ui);
     if (ui.modal === 'brankas') drawBrankasModal(ctx, st);
